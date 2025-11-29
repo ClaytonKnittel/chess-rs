@@ -1,4 +1,4 @@
-use std::fmt::Debug;
+use std::fmt::{Debug, Display};
 
 use abstract_game::{Game, GameMoveIterator, GamePlayer, GameResult};
 
@@ -97,17 +97,32 @@ impl Debug for Chess {
             board[index] = Some((piece, false));
         }
 
+        let box_drawings = ['│', '─', '┌', '└', '┐', '┘', '├', '┤', '┬', '┴', '┼'];
+
+        writeln!(f, "┌───┬───┬───┬───┬───┬───┬───┬───┐")?;
         for row in (0..Pos::BOARD_WIDTH as u32).rev() {
+            write!(f, "│")?;
             for col in 0..Pos::BOARD_WIDTH as u32 {
                 let index = Pos { row, col }.index();
                 if let Some((piece, white)) = board[index] {
-                    write!(f, "{} ", piece.print_char(white))?;
+                    write!(f, " {} │", piece.print_char(white))?;
                 } else {
-                    write!(f, "  ")?;
+                    write!(f, "   │")?;
                 }
             }
+            writeln!(f)?;
+            if row != 0 {
+                writeln!(f, "├───┼───┼───┼───┼───┼───┼───┼───┤")?;
+            }
         }
+        writeln!(f, "└───┴───┴───┴───┴───┴───┴───┴───┘")?;
 
         Ok(())
+    }
+}
+
+impl Display for Chess {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{self:?}")
     }
 }
