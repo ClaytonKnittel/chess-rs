@@ -97,8 +97,6 @@ impl Debug for Chess {
             board[index] = Some((piece, false));
         }
 
-        let box_drawings = ['│', '─', '┌', '└', '┐', '┘', '├', '┤', '┬', '┴', '┼'];
-
         writeln!(f, "┌───┬───┬───┬───┬───┬───┬───┬───┐")?;
         for row in (0..Pos::BOARD_WIDTH as u32).rev() {
             write!(f, "│")?;
