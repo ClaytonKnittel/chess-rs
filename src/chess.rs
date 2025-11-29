@@ -97,9 +97,9 @@ impl Debug for Chess {
             board[index] = Some((piece, false));
         }
 
-        writeln!(f, "┌───┬───┬───┬───┬───┬───┬───┬───┐")?;
+        writeln!(f, "  ┌───┬───┬───┬───┬───┬───┬───┬───┐")?;
         for row in (0..Pos::BOARD_WIDTH as u32).rev() {
-            write!(f, "│")?;
+            write!(f, "{} │", row + 1)?;
             for col in 0..Pos::BOARD_WIDTH as u32 {
                 let index = Pos { row, col }.index();
                 if let Some((piece, white)) = board[index] {
@@ -110,10 +110,11 @@ impl Debug for Chess {
             }
             writeln!(f)?;
             if row != 0 {
-                writeln!(f, "├───┼───┼───┼───┼───┼───┼───┼───┤")?;
+                writeln!(f, "  ├───┼───┼───┼───┼───┼───┼───┼───┤")?;
             }
         }
-        writeln!(f, "└───┴───┴───┴───┴───┴───┴───┴───┘")?;
+        writeln!(f, "  └───┴───┴───┴───┴───┴───┴───┴───┘")?;
+        writeln!(f, "    a   b   c   d   e   f   g   h  ")?;
 
         Ok(())
     }
